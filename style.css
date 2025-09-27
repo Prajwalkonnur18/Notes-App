@@ -1,0 +1,274 @@
+/* Background & container */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fad390);
+  background-size: 400% 400%;
+  animation: gradientBG 10s ease infinite;
+  margin: 0;
+  padding: 0;
+  transition: background 0.3s, color 0.3s;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 20px;
+  text-align: center;
+}
+
+h1 {
+  color: #fff;
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+}
+
+/* Theme toggle */
+#themeToggle {
+  background: #fff;
+  color: #333;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 25px;
+  margin-bottom: 20px;
+  cursor: pointer;
+  font-weight: bold;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  transition: transform 0.2s;
+}
+#themeToggle:hover {
+  transform: scale(1.05);
+}
+
+/* Search Box */
+#search {
+  width: 85%;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 20px;
+  border: none;
+  outline: none;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  font-size: 1rem;
+}
+
+/* Form */
+.note-form {
+  margin: 20px 0;
+  background: rgba(255,255,255,0.8);
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0px 4px 12px rgba(0,0,0,0.2);
+  backdrop-filter: blur(10px);
+}
+
+.note-form input,
+.note-form textarea {
+  width: 95%;
+  padding: 12px;
+  margin: 8px 0;
+  border-radius: 12px;
+  border: none;
+  outline: none;
+  font-size: 1rem;
+  box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.note-form button {
+  background: linear-gradient(135deg, #6dd5ed, #2193b0);
+  color: white;
+  padding: 12px 30px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: transform 0.2s, background 0.3s;
+}
+.note-form button:hover {
+  transform: scale(1.05);
+  background: linear-gradient(135deg, #43cea2, #185a9d);
+}
+
+/* Notes Grid */
+.notes-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+/* Single Note Card */
+.note {
+  background: white;
+  padding: 23px;
+  border-radius: 16px;
+  box-shadow: 0px 6px 15px rgba(0,0,0,0.2);
+  text-align: left;
+  transition: transform 0.3s, box-shadow 0.3s;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  max-height: 70px; /* Show only title initially */
+}
+.note.expanded {
+  max-height: 500px; /* Expand to show description */
+}
+
+.note h3 {
+  margin: 0;
+  color: #8a6868;
+  font-size: 1.2rem;
+}
+.note p {
+  margin: 10px 0;
+  color: #555;
+  display: none; /* hide description by default */
+}
+.note.expanded p {
+  display: block; /* show when expanded */
+}
+.note small {
+  font-size: 12px;
+  color: gray;
+  display: none;
+}
+.note.expanded small {
+  display: block;
+}
+
+/* Buttons inside notes */
+.note button {
+  margin-right: 5px;
+  padding: 6px 14px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: bold;
+  transition: transform 0.2s;
+}
+.note button:hover {
+  transform: scale(1.1);
+}
+.note .edit-btn {
+  background: #2196f3;
+  color: white;
+}
+.note .delete-btn {
+  background: #f44336;
+  color: white;
+}
+
+/* Dark Mode */
+.dark {
+  background: #1e1e1e;
+  color: #eee;
+}
+.dark .note {
+  background: #2c2c2c;
+}
+.dark .note-form {
+  background: #2c2c2c;
+}
+.dark input, .dark textarea, .dark #search {
+  background: #333;
+  color: white;
+  border: none;
+}
+.dark #themeToggle {
+  background: #ddd;
+  color: black;
+}
+/* Single Note Card */
+.note {
+  background: white;
+  padding: 25px;           /* bigger padding */
+  border-radius: 20px;     /* softer corners */
+  box-shadow: 0px 8px 20px rgba(0,0,0,0.25); /* deeper shadow */
+  text-align: left;
+  transition: transform 0.3s, box-shadow 0.3s;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  max-height: 100px;       /* bigger default height to show title nicely */
+}
+
+.note.expanded {
+  max-height: 600px;       /* expand height to show full content */
+}
+
+.note h3 {
+  margin: 0;
+  color: #333;
+  font-size: 1.4rem;       /* bigger title font */
+  font-weight: 600;
+}
+
+.note p {
+  margin: 15px 0 0 0;
+  color: #555;
+  display: none;            /* hide description by default */
+  font-size: 1rem;          /* readable text */
+  line-height: 1.5;
+}
+
+.note.expanded p {
+  display: block;           /* show description when expanded */
+}
+
+.note small {
+  font-size: 13px;
+  color: gray;
+  display: none;
+}
+
+.note.expanded small {
+  display: block;
+  margin-top: 10px;
+}
+
+/* Buttons inside notes */
+.note button {
+  margin-right: 8px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: bold;
+  transition: transform 0.2s;
+}
+.note button:hover {
+  transform: scale(1.1);
+}
+
+.note .edit-btn {
+  background: #2196f3;
+  color: white;
+}
+.note .delete-btn {
+  background: #f44336;
+  color: white;
+}
+
+/* Hover effect */
+.note:hover {
+  transform: translateY(-10px);
+  box-shadow: 0px 12px 25px rgba(0,0,0,0.3);
+}
+.note small {
+  font-size: 13px;
+  color: rgb(96, 90, 102);
+  display: block; /* always show */
+  margin-top: 8px;
+}
+
+.dark .note small {
+  color: #ccc; /* visible in dark mode */
+}
